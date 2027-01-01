@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>ACT Math Practice Test – Test 1 – Scientific Calculator</title>
+<style>
+:root{--ink:#1c2541;--bl:#1f3a93;--bg:#f6f7fb;--ln:#c9cfdf;--ok:#1e8e3e;--bad:#c0262d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:20px;padding:7px 16px}
+button.p{background:var(--bl);border-color:var(--bl);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:3px dashed var(--ln);position:sticky;top:0;z-index:5}
+header b{font-size:17px}header .sp{flex:1}
+#tm{font:700 20px ui-monospace,Consolas,monospace;min-width:68px;text-align:center}
+main{max-width:860px;margin:0 auto;padding:22px 18px 92px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:22px}
+h1{font:700 28px/1.2 Georgia,serif;margin:.2em 0 .4em;color:var(--bl)}
+input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--ink);border-radius:8px;width:100%;max-width:340px}
+.modes{display:flex;gap:12px;margin:10px 0 16px;max-width:520px}
+.modes label{flex:1;margin:0;border:2px solid var(--ln);border-radius:10px;padding:11px 14px;text-align:center;font-weight:600;background:#fff;cursor:pointer;transition:.15s}
+.modes input{display:none}
+.modes label:has(input:checked){border-color:var(--bl);background:#e8effd;color:var(--bl)}
+.modes small{display:block;font-weight:400;color:#55607f;font-size:13px;margin-top:2px}
+.test-sel{margin:10px 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.test-sel button{border-radius:8px;padding:6px 12px;font-size:14px}
+.test-sel button.active{background:var(--bl);color:#fff;border-color:var(--bl);font-weight:600}
+.qh{display:flex;gap:12px;align-items:center;background:#e3e7f3;padding:6px 12px;border-radius:6px;margin-bottom:14px;flex-wrap:wrap}
+.qh .n{background:var(--ink);color:#fff;padding:1px 10px;border-radius:4px;font-weight:700}
+.qh .src{font-size:12.5px;color:#4a5568;background:#fff;padding:2px 8px;border-radius:12px;border:1px solid #cbd5e1}
+.qh .fl{margin-left:auto;border-radius:6px;padding:3px 10px}
+.qh .fl.on{background:#ffe9a8}
+.q{font:18.5px/1.65 Georgia,'Times New Roman',serif;margin:10px 0 18px}
+.q sup{font-size:.7em}
+.o{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:10px;margin:9px 0;padding:11px 14px;font:17.5px Georgia,serif}
+.o i{font:700 15px system-ui;display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;flex:none}
+.o.s{border:2px solid var(--bl);background:#e8effd}.o.s i{background:var(--bl);border-color:var(--bl);color:#fff}
+.o.ok{border:2px solid var(--ok);background:#e7f6ea}.o.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.o.bad{border:2px solid var(--bad);background:#fde8e8}.o.bad i{background:var(--bad);border-color:var(--bad);color:#fff}
+.o:disabled{opacity:.95;cursor:default}
+.hint{font:14px system-ui;color:#55607f}
+.chk-btn{margin-top:14px;padding:9px 20px;border:0;border-radius:10px;background:var(--ok);color:#fff;font-weight:700;font-size:15px}
+.vid-btn{margin-top:14px;margin-left:8px;padding:9px 16px;border-radius:10px;background:#fff;color:var(--bl);border:1.5px solid var(--bl);font-weight:600;font-size:15px}
+.fb{margin-top:16px;border-radius:10px;padding:12px 16px;font-size:16px}
+.fb.ok{background:#e7f6ea;border:1.5px solid var(--ok);color:#135e28}
+.fb.bad{background:#fde8e8;border:1.5px solid var(--bad);color:#8f191e}
+.sol-box{margin-top:12px;background:#f4f6ff;border:1.5px solid #c8d1f0;border-radius:10px;padding:14px 16px}
+.sol-box h4{margin:0 0 8px;color:var(--bl);font-size:16px}
+.sol-box p{margin:0;font-size:15.5px}
+.vid-box{margin-top:12px;background:#eef3ff;border:1.5px solid #b6c6f5;border-radius:10px;padding:14px 16px}
+.vid-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.vid-frame{position:relative;width:100%;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#0b1020}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px;background:#fff;border-top:3px dashed var(--ln);z-index:5}
+.md{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20;padding:14px}
+.md>div{background:#fff;border-radius:12px;padding:20px;max-width:680px;width:100%;max-height:90vh;overflow:auto}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin:14px 0}
+.g button{border-radius:8px;padding:8px 0;position:relative}
+.g .a{background:var(--bl);color:#fff;border-color:var(--bl)}
+.g .c{outline:3px solid #f0a500}
+.g .f::after{content:"\1F6A9";position:absolute;top:-9px;right:-5px;font-size:13px}
+.r{border-left:5px solid var(--ln);padding:8px 12px;margin:8px 0;background:#fff;border-radius:0 8px 8px 0}
+.r.y{border-color:var(--ok)}.r.n{border-color:var(--bad)}
+.sc{font:700 44px Georgia,serif;color:var(--bl)}
+
+/* Scientific Calculator Panel */
+.hidden{display:none!important}
+.panel{position:fixed;z-index:40;background:#fff;border:2px solid #5b6270;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.ph{background:#4a5160;color:#fff;padding:7px 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:move;touch-action:none;user-select:none}
+.ph button{background:none;border:0;color:#fff;font-size:18px;padding:0 6px}
+#calcP{right:18px;top:70px;width:322px;max-height:calc(100vh - 84px)}
+#calcP .fxw{overflow:auto;-webkit-overflow-scrolling:touch}
+.fx{background:linear-gradient(160deg,#f4f5f7,#d9dce1 55%,#c9ccd2);padding:10px 12px 14px;user-select:none;border-radius:0 0 10px 10px}
+.fx .brand{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 6px}
+.fx .brand b{font:900 15px/1 Arial,sans-serif;letter-spacing:1px;color:#2c2f36}
+.fx .brand i{font:italic 700 12px/1 Arial,sans-serif;color:#1d6f6a;letter-spacing:.5px}
+.lcd{background:#cfd8c6;border:3px solid #6c7079;border-radius:5px;padding:3px 7px 5px;min-height:86px;color:#1c2214;box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.lcd .ind{display:flex;gap:7px;font:700 9.5px/12px Arial,sans-serif;height:12px}
+.lcd .ind span{opacity:.12}.lcd .ind span.on{opacity:1}
+.lcd .in{font:17px/24px "Cambria Math","Times New Roman",serif;min-height:24px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lcd .in .cur{display:inline-block;width:2px;height:17px;background:#1c2214;vertical-align:-3px;margin:0 -1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lcd .out{font:700 22px/30px "Cambria Math","Times New Roman",serif;text-align:right;min-height:32px;white-space:nowrap;overflow-x:auto}
+.lcd .out.small{font-size:16px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 1px}
+.fr>span:last-child{border-top:2px solid #1c2214;padding:0 2px}
+.fx .top{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;grid-template-rows:auto auto;gap:4px 6px;margin-top:10px;align-items:end}
+.fx .k{display:flex;flex-direction:column;align-items:center}
+.fx .lab{display:flex;justify-content:center;gap:5px;font:700 8.5px/11px Arial,sans-serif;height:11px;white-space:nowrap}
+.fx .lab .s{color:#c58a00}.fx .lab .a{color:#c8102e}
+.fx button{border:0;color:#fff;font:700 13px Arial,sans-serif;padding:0;touch-action:manipulation;cursor:pointer;width:100%}
+.fx .oval{height:24px;border-radius:50%/60%;background:linear-gradient(#5b6f9c,#3e5180);box-shadow:0 2px 0 #23304d}
+.fx .oval.sh.on,.fx .oval.al.on{outline:2px solid #ffb300}
+.dpad{grid-row:1 / span 2;grid-column:3;position:relative;width:86px;height:70px;justify-self:center;border-radius:50%;background:radial-gradient(#7d8fb8,#536894);box-shadow:0 2px 0 #2b3a5c}
+.dpad button{position:absolute;background:transparent;color:#e7ecf7;font-size:11px;width:28px;height:22px}
+.dpad .u{top:2px;left:29px}.dpad .d{bottom:2px;left:29px}.dpad .l{left:3px;top:24px}.dpad .r{right:3px;top:24px}
+.dpad span{position:absolute;top:28px;left:0;right:0;text-align:center;font:700 7.5px Arial;color:#dfe5f2;pointer-events:none}
+.fx .fn{display:grid;grid-template-columns:repeat(6,1fr);gap:3px 6px;margin-top:4px}
+.fx .fn button{height:24px;border-radius:8px;background:linear-gradient(#3a3f4a,#24272e);box-shadow:0 2px 0 #0e0f12;font-size:12px}
+.fx .mn{display:grid;grid-template-columns:repeat(5,1fr);gap:3px 7px;margin-top:6px}
+.fx .mn button{height:32px;border-radius:9px;background:linear-gradient(#fbfbfc,#dfe1e5);color:#1d1f24;box-shadow:0 2px 0 #8c9098,inset 0 0 0 1px #b9bcc3;font-size:18px}
+.fx .mn button.or{background:linear-gradient(#ff8a3d,#f06a10);color:#fff;box-shadow:0 2px 0 #a4430a;font-size:15px}
+.fx .mn button.sm{font-size:13px}
+.fx button:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:760px){#calcP{top:64px;right:4px;width:312px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="panel hidden" id="calcP">
+  <div class="ph" id="calcDrag"><span>Scientific Calculator</span><button onclick="togCalc()">✕</button></div>
+  <div class="fxw"><div class="fx" id="fxBody">
+    <div class="brand"><b>SCIENTIFIC</b><i>NATURAL DISPLAY</i></div>
+    <div class="lcd" id="lcd">
+      <div class="ind"><span id="iS">S</span><span id="iA">A</span><span id="iM">M</span><span id="iSTO">STO</span><span id="iRCL">RCL</span><span id="iU" class="on">D</span><span id="iH">hyp</span><span style="margin-left:auto" class="on">Math</span></div>
+      <div class="in" id="cIn"></div>
+      <div class="out" id="cOut">0</div>
+    </div>
+    <div id="fxKeys"></div>
+  </div></div>
+</div>
+
+<script>
+const TEACHER_PIN="1234";
+const MIN=50, PICK_COUNT=45, TITLE="ACT Math Practice Test – Test 1";
+
+const VIDEOS = {
+  percent:    {id:"EuzcYMTIDjg", title:"Percentages & Ratio Review"},
+  systems:    {id:"-dVy1rjQQto", title:"System of Equations Tutorial"},
+  trig:       {id:"czpNWt72Lek", title:"Right Triangle Trigonometry"},
+  stats:      {id:"6soyH2iLdQg", title:"Mean, Median, Mode & Probability"},
+  algebra:    {id:"BR3gSb8jNpo", title:"Algebra & Equations Review"},
+  quadratics: {id:"fXUfYbQrnRw", title:"Quadratic Functions & Parabolas"},
+  vertex:     {id:"yX0RLaCUn7U", title:"Quadratics (Vertex Form & Max/Min)"},
+  exp:        {id:"1ZE5EihrtZc", title:"Exponents & Exponential Equations"},
+  circles:    {id:"JKA_WqE6BNo", title:"Circles, Arcs & Sectors"},
+  linear:     {id:"lLC3YEKEZmo", title:"Slope, Intercepts & Lines"}
+};
+
+function videoFor(q){
+  const t = txt(q[0]).toLowerCase();
+  if (t.includes("vertex") || t.includes("maximum") || t.includes("minimum")) return VIDEOS.vertex;
+  if (t.includes("quadratic") || t.includes("x²") || t.includes("y²")) return VIDEOS.quadratics;
+  if (t.includes("eˣ") || t.includes("log")) return VIDEOS.exp;
+  if (t.includes("circle") || t.includes("arc") || t.includes("sphere") || t.includes("hexagon")) return VIDEOS.circles;
+  if (t.includes("mean") || t.includes("median") || t.includes("probability") || t.includes("venn") || t.includes("survey")) return VIDEOS.stats;
+  if (t.includes("sin") || t.includes("cos") || t.includes("tan")) return VIDEOS.trig;
+  if (t.includes("system") || t.includes("inequalit")) return VIDEOS.systems;
+  if (t.includes("slope") || t.includes("midpoint") || t.includes("line")) return VIDEOS.linear;
+  if (t.includes("%") || t.includes("percent") || t.includes("ratio")) return VIDEOS.percent;
+  return VIDEOS.algebra;
+}
+
+const BANK = [["Cameron took 4 tests, and his scores were as follows: 100, 60, 80, and 30. Cameron took another test that was scored x. The mean score of the 5 tests he took is 72. What is the value of x?", ["54", "67.5", "68.4", "90"], 3, "Mean of 5 tests = 72 → Total sum = 5 × 72 = 360. Sum of first 4 = 100 + 60 + 80 + 30 = 270. So x = 360 − 270 = 90.", "Test 1 · Q1", "ABCD"], ["In the Venn diagram with circles S (sheep), C (cows), and P (pigs): S only = 12, C only = 10, P only = 5, S∩C only = 13, S∩P only = 2, C∩P only = 4, and S∩C∩P = 1. How many of the 47 farms represented in the diagram do not raise cows?", ["15", "17", "18", "19"], 3, "Farms that do not raise cows are outside circle C: 12 (S only) + 2 (S and P only) + 5 (P only) = 19.", "Test 1 · Q2", "FGHJ"], ["Marco designs a spinner wheel that has exactly 4 sections: red, blue, green, and yellow. He wants a 25% chance of landing on each section. He spins it 500 times: Red = 80, Blue = 165, Green = 130, Yellow = 125. Based on the results, which change would be the best fix?", ["He should decrease the area of the red section by increasing the area of the blue section.", "He should increase the area of the red section by decreasing the area of the blue section.", "He should increase the area of the red section by decreasing the area of any of the other three sections.", "He should decrease the area of the blue section, and then it does not matter which section's area is increased."], 1, "Expected per section = 500 × 0.25 = 125. Red is far too low (80), Blue is far too high (165), while Green (130) and Yellow (125) are already close to 125. Increase Red by decreasing Blue.", "Test 1 · Q3", "ABCD"], ["In △ABC, ∠A and ∠C are congruent, and the measure of ∠B is 143.6°. What is the measure of ∠A?", ["18.2°", "36.4°", "71.8°", "143.6°"], 0, "m∠A + m∠C = 180° − 143.6° = 36.4°. Since ∠A ≅ ∠C, m∠A = 36.4° / 2 = 18.2°.", "Test 1 · Q4", "FGHJ"], ["Which of the following expressions is equivalent to x² − x − 30?", ["(x + 3)(x − 10)", "(x + 6)(x − 5)", "(x − 6)(x + 5)", "(x − 15)(x − 15)"], 2, "Find two numbers that multiply to −30 and add to −1: −6 and +5. Thus (x − 6)(x + 5).", "Test 1 · Q5", "ABCD"], ["Which of the following matrices is equal to 5 × [−4  2;  0  −5]?", ["[−20  −15]", "[−10;  −25]", "[1  7;  5  0]", "[−20  10;  0  −25]"], 3, "Multiply each entry by 5: 5(−4)=−20, 5(2)=10, 5(0)=0, 5(−5)=−25.", "Test 1 · Q6", "FGHJ"], ["Lavonne purchased 30 tickets and 75 snack vouchers and gave each member of her work group the same number of tickets and the same number of snack vouchers. Which of the following could be the number of members in her work group?", ["10", "15", "25", "30"], 1, "The number of members must divide both 30 and 75 evenly. Only 15 is a common divisor of 30 and 75.", "Test 1 · Q7", "ABCD"], ["The initial speed (mph) of a car that skids to a stop is estimated by multiplying the skid length (feet) by 35 and taking the square root. What is the estimated initial speed when it makes a 108-foot skid?", ["√143", "7√105", "6√105", "210√3"], 2, "√(108 × 35) = √(36 × 3 × 35) = 6√105.", "Test 1 · Q8", "FGHJ"], ["If 6y = 5x − 1, then x = ?", ["(6/5)y − 1", "(6/5)y + 1", "(6y − 1)/5", "(6y + 1)/5"], 3, "Add 1 to both sides: 6y + 1 = 5x. Divide by 5: x = (6y + 1)/5.", "Test 1 · Q9", "ABCD"], ["A boat is traveling at a speed of 30 miles per hour. What is the boat's speed in feet per second? (Note: 1 mile = 5,280 feet)", ["20", "30", "44", "176"], 2, "(30 × 5,280) / 3,600 = 158,400 / 3,600 = 44 feet per second.", "Test 1 · Q10", "FGHJ"], ["An object is launched vertically at 30 m/s from a 55-m platform. Its height is modeled by h(t) = −4.9t² + 30t + 55. What will be its height, in meters, 3 seconds after launch?", ["44.1", "100.9", "145", "189.1"], 1, "h(3) = −4.9(9) + 30(3) + 55 = −44.1 + 90 + 55 = 100.9 meters.", "Test 1 · Q11", "ABCD"], ["The whole numbers 1 through 30 are written on separate pieces of paper and placed in a jar. One is drawn randomly. What is the probability it is a prime number?", ["1/30", "1/20", "1/10", "10/30"], 3, "Primes from 1 to 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 (10 primes). Probability = 10/30.", "Test 1 · Q12", "FGHJ"], ["For an angle with measure α in a right triangle, sin α = 5/13 and tan α = 5/12. What is the value of cos α?", ["12/13", "12/√194", "12/√119", "13/12"], 0, "Since tan α = sin α / cos α, cos α = sin α / tan α = (5/13) / (5/12) = 12/13.", "Test 1 · Q13", "ABCD"], ["Which of the following values, if any, is the y-value of the solution set to the system of equations: 2x − y = 7 and −4x + 2y = 2?", ["2", "5", "9", "There is no such value for y."], 3, "Multiply first equation by 2: 4x − 2y = 14. Add to second equation: 0 = 16 (contradiction). Parallel lines, no solution.", "Test 1 · Q14", "FGHJ"], ["Which of the following expressions is equivalent to (y + 7)³?", ["y³ + 21y² + 147y + 343", "y³ + 14y + 343", "y³ + 14y + 49", "y³ + 343"], 0, "Binomial expansion: y³ + 3(y²)(7) + 3(y)(7²) + 7³ = y³ + 21y² + 147y + 343.", "Test 1 · Q15", "ABCD"], ["The sum of 3 positive integers is 180, and the ratio of the integers is 5:3:2. What is the value of the smallest of the integers?", ["18", "36", "54", "90"], 1, "5 + 3 + 2 = 10 parts. Smallest = (2/10) × 180 = 36.", "Test 1 · Q16", "FGHJ"], ["Which of the following expressions is equivalent to (x² − y²) − (6x² + 4xy − y²)?", ["−5x² − 4xy", "−5x² + 4xy − 2y²", "7x² + 4xy − 2y²", "7x² + 4xy + 2y²"], 0, "Distribute negative: x² − y² − 6x² − 4xy + y² = −5x² − 4xy.", "Test 1 · Q17", "ABCD"], ["Given i = √−1, what is √9 + √−16?", ["7i", "i√7", "3 − 4i", "3 + 4i"], 3, "√9 = 3 and √−16 = 4i. Sum = 3 + 4i.", "Test 1 · Q18", "FGHJ"], ["The first 5 terms of an arithmetic sequence are 7, 21, 35, 49, and 63. What is the value of the 25th term, t₂₅?", ["175", "343", "357", "371"], 1, "a₁ = 7, d = 14. t₂₅ = 7 + (25 − 1)(14) = 7 + 336 = 343.", "Test 1 · Q19", "ABCD"], ["A flagpole casts a 9.0-ft shadow and a nearby 4.0-ft fence post casts a 2.4-ft shadow. What is the height, in feet, of the flagpole?", ["5.4", "10.6", "15.0", "15.4"], 2, "Set up proportion: h / 9.0 = 4.0 / 2.4 → h = 36 / 2.4 = 15.0 ft.", "Test 1 · Q20", "FGHJ"], ["In rectangle ABCD, point E is on side AD with DE = 7 cm, BE = 26 cm, and CE = 25 cm. What is the length, in centimeters, of BC?", ["10", "15", "17", "24"], 2, "In right △CDE, CD = √(25² − 7²) = √576 = 24. Since AB = CD = 24, in right △ABE, AE = √(26² − 24²) = √100 = 10. So BC = AD = AE + DE = 10 + 7 = 17.", "Test 1 · Q21", "ABCD"], ["In a cleaning solution, the ratio of concentrated solution to water is 3:40. How many cups of concentrated solution should be added to 5 gallons of water? (4 cups = 1 quart; 4 quarts = 1 gallon)", ["12", "6", "1½", "3/8"], 1, "5 gallons = 5 × 16 = 80 cups of water. Using ratio 3:40 = x:80 → x = 6 cups.", "Test 1 · Q22", "FGHJ"], ["Let f(t) = 7e³ᵗ + 1. Which of the following numbers is closest to the value of f(5)?", ["−2 × 10⁻¹", "3 × 10²", "2 × 10⁷", "6 × 10⁷"], 2, "f(5) = 7e¹⁵ + 1 ≈ 7(3,269,017.37) + 1 ≈ 2.29 × 10⁷ ≈ 2 × 10⁷.", "Test 1 · Q23", "ABCD"], ["Which of the following expresses 40° in radians?", ["2/(9π)", "2π/9", "9π/2", "7,200/π"], 1, "40° × (π / 180°) = 4π/18 = 2π/9 radians.", "Test 1 · Q24", "FGHJ"], ["Let f(x) = −9x². The graph of y = f(x) undergoes a transformation resulting in y = f(x) − 4. Under this transformation the graph of y = f(x) is:", ["shifted downward 4 coordinate units.", "shifted left 4 coordinate units.", "stretched horizontally by a factor of 4.", "stretched vertically by a factor of 4."], 0, "Subtracting 4 outside the function shifts the graph downward by 4 units.", "Test 1 · Q25", "ABCD"], ["For all positive values of a, b, c, and d, when (1/2)ab² + c = d, which of the following expressions is equal to b?", ["√(a(d − c)/2)", "√(2(d − c)/a)", "√((2d − c)/a)", "√((d − c)/(2a))"], 1, "(1/2)ab² = d − c → b² = 2(d − c)/a → b = √(2(d − c)/a).", "Test 1 · Q26", "FGHJ"], ["On a trip, 2 sisters counted 1,430 vehicles. Table row for Trucks: White = 100, Black = 31, Red = 116, Other = 232, Total = 479. What is the probability that a randomly selected truck is black?", ["31/178", "31/479", "31/1,430", "479/1,430"], 1, "Given the vehicle is a truck (total = 479), 31 are black. P(Black | Truck) = 31/479.", "Test 1 · Q27", "ABCD"], ["A regular hexagon is inscribed in a circle with diameter 18 inches. What is the perimeter, in inches, of the hexagon?", ["54", "108", "27√3", "54√3"], 0, "Radius = 9 in. For a regular hexagon inscribed in a circle, each side equals the radius (9 in). Perimeter = 6 × 9 = 54 in.", "Test 1 · Q28", "FGHJ"], ["Tanya earns $34,000 in her 1st year. She gets the same dollar raise each year, earning $38,080 in the 4th year. What is her total earnings during her 4 years?", ["$136,000", "$140,080", "$144,160", "$152,320"], 2, "Sum of arithmetic series = n(a₁ + aₙ)/2 = 4(34,000 + 38,080)/2 = 2(72,080) = $144,160.", "Test 1 · Q29", "ABCD"], ["In the standard (x, y) coordinate plane, how many points are both 5 coordinate units from the origin and also 2 coordinate units from the line y = 0?", ["0", "1", "2", "4"], 3, "Circle x² + y² = 25 intersects both y = 2 and y = −2 at 2 points each: 2 + 2 = 4 points total.", "Test 1 · Q30", "FGHJ"], ["In △ABC, if m∠A < m∠B < m∠C, what is the correct ordering of the side lengths, from least to greatest?", ["AB < BC < AC", "AB < AC < BC", "BC < AC < AB", "BC < AB < AC"], 2, "Smallest side is opposite smallest angle: BC (opp A) < AC (opp B) < AB (opp C).", "Test 1 · Q31", "ABCD"], ["Lajuan sells 4 kinds of pies. On Thursday, 1/4 were apple, 1/2 were pecan, 24 were coconut cream, and 8 were peach. How many total pies did he sell?", ["40", "42", "56", "128"], 3, "Apple + pecan = 1/4 + 1/2 = 3/4. Remaining 1/4 = 24 + 8 = 32 pies. Total = 32 × 4 = 128 pies.", "Test 1 · Q32", "FGHJ"], ["In a certain quadrilateral, 2 opposite angles each measure (3x + 5)° and the other 2 opposite angles each measure (x + 3)°. What is the value of x?", ["1", "9", "43", "88"], 2, "2(3x + 5) + 2(x + 3) = 360 → 8x + 16 = 360 → 8x = 344 → x = 43.", "Test 1 · Q33", "ABCD"], ["A sequence is defined by a₁ = 2 and aₙ = aₙ₋₁ + (n − 1)² for n ≥ 2 (a₁=2, a₂=3, a₃=7, a₄=16). What is the sixth term, a₆?", ["68", "57", "41", "32"], 1, "a₅ = 16 + 4² = 32. a₆ = 32 + 5² = 32 + 25 = 57.", "Test 1 · Q34", "FGHJ"], ["On the real number line, how many integers are between −65/6 and 75/2?", ["8", "28", "48", "140"], 2, "−65/6 ≈ −10.83 and 75/2 = 37.5. Integers are from −10 to 37: 37 − (−10) + 1 = 48.", "Test 1 · Q35", "ABCD"], ["Events A and B are mutually exclusive during an experiment. Which of the following probabilities is 0?", ["P(A)", "P(B)", "P(A or B)", "P(A and B)"], 3, "Mutually exclusive events cannot occur at the same time, so P(A and B) = 0.", "Test 1 · Q36", "FGHJ"], ["The polynomial p(x) = x³ + x² − 8x − 12 has (x − 3) as one of its linear factors. What are all and only the zeros of p?", ["−3 and −2", "−3 and 2", "−2 and 3", "2 and 3"], 2, "Divide by (x − 3): x² + 4x + 4 = (x + 2)². Zeros are 3 and −2.", "Test 1 · Q37", "ABCD"], ["Jonathan rode his bike for 18 days: 1 mi (2 days), 3 mi (4 days), 4 mi (3 days), 5 mi (6 days), 7 mi (3 days). What is the median daily distance in miles?", ["3", "3.5", "4", "4.5"], 3, "Median is the average of the 9th and 10th values. 2+4+3 = 9th value is 4; 10th value is 5. Average = (4+5)/2 = 4.5.", "Test 1 · Q38", "FGHJ"], ["A survey of 100 tourists asked how many cities they toured in Spain: 1 city (10 tourists), 2 cities (40 tourists), 3 cities (50 tourists). What is the best estimate of the mean?", ["0.8", "2", "2.4", "3"], 2, "Mean = (1×10 + 2×40 + 3×50)/100 = (10 + 80 + 150)/100 = 240/100 = 2.4.", "Test 1 · Q39", "ABCD"], ["Given the equation ⁴√x = y, where y is a real number, what must be true of x? x is:", ["an even real number.", "a rational number.", "an integer.", "a nonnegative real number."], 3, "An even root of a real number requires the radicand to be nonnegative (x ≥ 0).", "Test 1 · Q40", "FGHJ"], ["Given 1 ≤ m ≤ 4, 4 ≤ n ≤ 6, and 8 ≤ p ≤ 10, what is the greatest possible value for (m/n)(1/p)?", ["3/20", "1/15", "1/10", "1/8"], 3, "Maximize numerator (m = 4) and minimize denominators (n = 4, p = 8): (4/4)(1/8) = 1/8.", "Test 1 · Q41", "ABCD"], ["Which of the following datasets has the largest standard deviation?", ["0, 0, 10, 10", "0, 1, 9, 10", "2, 3, 5, 7", "5, 5, 5, 5"], 0, "All values in {0, 0, 10, 10} are at the maximum distance (5) from the mean (5), giving the largest standard deviation.", "Test 1 · Q42", "FGHJ"], ["Michael has a cylindrical fish tank with an inside diameter of 18 inches. Adding colored gravel raises the water level by 2 inches. What is the volume of the gravel in cubic inches?", ["18π", "36π", "162π", "648π"], 2, "Radius r = 9 in. Volume = πr²h = π(9²)(2) = 162π cubic inches.", "Test 1 · Q43", "ABCD"], ["Function table: f(1)=2, f(2)=1, f(3)=4, f(4)=5, f(5)=3; g(1)=4, g(2)=5, g(3)=2, g(4)=3, g(5)=1; h(1)=3, h(2)=1, h(3)=5, h(4)=4, h(5)=2. Given h(f(g(a))) = 1, what is a?", ["2", "3", "4", "5"], 3, "h(2) = 1 → f(g(a)) = 2. f(1) = 2 → g(a) = 1. g(5) = 1 → a = 5.", "Test 1 · Q44", "FGHJ"], ["When Coin C is tossed, P(faceup) is 3 times P(facedown). A player wins $1.00 for faceup and $2.00 for facedown. What is the expected value of each toss?", ["$1.25", "$1.33", "$1.50", "$1.67"], 0, "P(up) = 3/4, P(down) = 1/4. E = 0.75(1.00) + 0.25(2.00) = 0.75 + 0.50 = $1.25.", "Test 1 · Q45", "ABCD"]];
+
+let Q = BANK.slice(0, PICK_COUNT);
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const txt=s=>s.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+
+function rng(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function sel(code,shuf,filterTest){
+  let a = filterTest === "All" ? BANK.slice() : BANK.filter(q => q[4].startsWith(filterTest));
+  const r=rng(code);
+  if(shuf) for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return filterTest === "All" ? a.slice(0,Math.min(PICK_COUNT,a.length)) : a;
+}
+
+let S={mode:"exam",filter:"Test 1",shuf:false,vc:"",code:"",scr:"setup",name:"",i:0,a:{},chk:{},vid:{},fl:{},t:MIN*60,hide:false},tmr;
+
+function togCalc(){const p=$("calcP");p.classList.toggle("hidden");if(!p.classList.contains("hidden"))drawIn()}
+(function(){
+  const p=$("calcP"), h=$("calcDrag"); let dx=0,dy=0,drag=false;
+  h.addEventListener("pointerdown",e=>{drag=true;const r=p.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;h.setPointerCapture(e.pointerId)});
+  h.addEventListener("pointermove",e=>{if(!drag)return;p.style.left=Math.max(0,Math.min(window.innerWidth-120,e.clientX-dx))+"px";p.style.top=Math.max(0,Math.min(window.innerHeight-60,e.clientY-dy))+"px";p.style.right="auto"});
+  h.addEventListener("pointerup",()=>drag=false);
+})();
+
+function teach(){
+  if(prompt("Teacher PIN")!==TEACHER_PIN)return;
+  const d=document.createElement("div");d.className="md";
+  d.innerHTML=`<div><b>Teacher Options</b>
+    <p><label>Version code (blank = random)<br><input type="text" id="vc" value="${esc(S.vc)}"></label></p>
+    <p><label><input type="checkbox" id="sh" ${S.shuf?"checked":""}> Shuffle question order</label></p>
+    <button onclick="S.vc=$('vc').value.trim();S.shuf=$('sh').checked;showKey()">Answer Key</button>
+    <button class="p" onclick="S.vc=$('vc').value.trim();S.shuf=$('sh').checked;this.closest('.md').remove()">Save</button></div>`;
+  document.body.appendChild(d);
+}
+function showKey(){
+  const L=sel(S.vc||"KEY",false,S.filter), d=document.createElement("div");d.className="md";
+  d.innerHTML=`<div style="max-width:820px"><b>ACT Math Answer Key (${L.length} questions)</b>`+
+    L.map((q,i)=>`<div class="r"><b>${i+1}.</b> [${esc(q[4])}] ${esc(q[0])}<br><b>Answer: ${q[5][q[2]]}) ${esc(q[1][q[2]])}</b><br>${esc(q[3])}</div>`).join("")+
+    `<button class="p" onclick="this.closest('.md').remove()">Close</button></div>`;
+  document.body.appendChild(d);
+}
+function setFilter(f){S.filter=f;R()}
+function tick(){S.t--;if(S.t<=0){S.t=0;submit(true)}const e=$("tm");if(e)e.textContent=S.hide?"––:––":fmt(S.t)}
+function begin(){
+  const n=$("nm").value.trim();if(!n){$("nm").focus();$("er").textContent="Enter your name to begin.";return}
+  const mdEl=document.querySelector('input[name="md"]:checked');S.mode=mdEl?mdEl.value:"exam";
+  S.name=n;S.code=S.vc||Math.random().toString(36).slice(2,6).toUpperCase();
+  Q=sel(S.code,S.shuf,S.filter);
+  S.a={};S.chk={};S.vid={};S.fl={};S.scr="q";S.i=0;S.t=MIN*60;
+  clearInterval(tmr);tmr=setInterval(tick,1000);R();
+}
+function pick(k){if(S.mode==="practice"&&S.chk[S.i])return;S.a[S.i]=k;R()}
+function checkQ(){if(S.a[S.i]==null){alert("Choose an answer first.");return}S.chk[S.i]=true;R()}
+function toggleVid(){S.vid[S.i]=!S.vid[S.i];R()}
+function flag(){S.fl[S.i]=!S.fl[S.i];R()}
+function go(i){S.i=i;R()}
+function navm(){
+  const d=document.createElement("div");d.className="md";d.onclick=e=>{if(e.target===d)d.remove()};
+  let g="";Q.forEach((_,i)=>g+=`<button class="${S.a[i]!=null?"a ":""}${i==S.i?"c ":""}${S.fl[i]?"f":""}" onclick="this.closest('.md').remove();go(${i})">${i+1}</button>`);
+  d.innerHTML=`<div><b>Questions (1–${Q.length})</b><div class="g">${g}</div><p class="hint">Blue = answered · flag = marked for review</p><button class="p" onclick="this.closest('.md').remove();if(confirm('Submit your ACT Math test now?'))submit()">Submit Test</button> <button onclick="this.closest('.md').remove()">Keep working</button></div>`;
+  document.body.appendChild(d);
+}
+function ref(){
+  const d=document.createElement("div");d.className="md";d.onclick=e=>{if(e.target===d)d.remove()};
+  d.innerHTML=`<div><b>ACT Mathematics – Quick Directions & Formulas</b>
+    <p>• Illustrative figures are not necessarily drawn to scale.<br>
+    • Geometric figures lie in a plane. "Line" means straight line. "Average" means arithmetic mean.<br>
+    • Circle: A = πr², C = 2πr · Triangle: A = ½bh · Pythagorean: c² = a² + b²<br>
+    • Special right triangles: 30-60-90 (x, x√3, 2x); 45-45-90 (s, s, s√2)</p>
+    <button class="p" onclick="this.closest('.md').remove()">Close</button></div>`;
+  document.body.appendChild(d);
+}
+function submit(){clearInterval(tmr);document.querySelectorAll(".md").forEach(e=>e.remove());S.scr="res";R()}
+
+function R(){
+  const A=$("app");
+  if(S.scr=="setup"){
+    const tests=["Test 1","Test 2","Test 3","Test 4","Test 5","All"];
+    const tbtns=tests.map(t=>`<button class="${S.filter===t?"active":""}" onclick="setFilter('${t}')">${t==="All"?"Mixed (All 5 Tests)":t}</button>`).join("");
+    A.innerHTML=`<main><div class="card"><h1>ACT Math Practice Test – Test 1</h1>
+      <p><b>Exact PDF choices (A/B/C/D &amp; F/G/H/J)</b> · Standalone <b>Test 1</b> (45 questions) · <b>50 minutes</b> · <b>Built-in Scientific Calculator</b>.</p>
+      <ul>
+        <li><b>Exam mode</b> simulates the timed test with full score and explanations at the end.</li>
+        <li><b>Practice mode</b> includes instant answer checking, worked solutions, and topic-matched video help.</li>
+        <li>Use the <b>Calculator</b> button anytime to open the draggable scientific calculator.</li>
+      </ul>
+      
+      <p><label>Your name<br><input type="text" id="nm" autocomplete="name" placeholder="Student name"></label></p>
+      <div class="modes">
+        <label><input type="radio" name="md" value="exam" ${S.mode==="exam"?"checked":""}><span>Exam<small>50 min · answers at end</small></span></label>
+        <label><input type="radio" name="md" value="practice" ${S.mode==="practice"?"checked":""}><span>Practice<small>check + solution + video</small></span></label>
+      </div>
+      <p id="er" class="hint" style="color:var(--bad)"></p>
+      <button class="p" onclick="begin()">Start Test</button> <button onclick="teach()">Teacher options</button></div></main>`;
+    return;
+  }
+  if(S.scr=="res"){
+    let c=Q.filter((q,i)=>S.a[i]===q[2]).length;
+    let h=Q.map((q,i)=>{
+      const y=S.a[i]===q[2], lets=q[5]||"ABCD", yc=S.a[i]==null?"(blank)":lets[S.a[i]], cc=lets[q[2]];
+      return `<div class="r ${y?"y":"n"}"><b>${i+1}.</b> [${esc(q[4])}] ${y?"Correct":"Your answer: "+yc+" · Correct: "+cc+" ("+esc(q[1][q[2]])+")"}<div style="margin-top:4px;font-size:14.5px;color:#445">${esc(q[3])}</div></div>`;
+    }).join("");
+    A.innerHTML=`<main><div class="card"><h1>Results for ${esc(S.name)}</h1>
+      <div class="sc">${c} / ${Q.length}</div>
+      <p class="hint">Version ${esc(S.code)} · ${esc(S.filter)} · ${S.mode==="practice"?"Practice":"Exam"} Mode</p>
+      <button class="p" onclick="location.reload()">New test</button>
+      <div style="margin-top:16px">${h}</div></div></main>`;
+    return;
+  }
+  const i=S.i, q=Q[i], a=S.a[i], lets=q[5]||"ABCD", done=S.mode==="practice"&&!!S.chk[i], showVid=S.mode==="practice"&&!!S.vid[i];
+  let body=q[1].map((c,k)=>{
+    let cls="o";if(a===k)cls+=" s";
+    if(done){if(k===q[2])cls+=" ok";else if(a===k)cls+=" bad";}
+    return `<button class="${cls}" onclick="pick(${k})" ${done?"disabled":""}><i>${lets[k]}</i><span>${esc(c)}</span></button>`;
+  }).join("");
+  if(S.mode==="practice"){
+    const v=videoFor(q);
+    if(!done){
+      body+=`<button class="chk-btn" onclick="checkQ()">Check answer</button><button class="vid-btn" onclick="toggleVid()">${showVid?"Hide video":"Watch video help"}</button>`;
+    }else{
+      const isOk=a===q[2], cc=lets[q[2]]+") "+esc(q[1][q[2]]);
+      body+=`<div class="fb ${isOk?"ok":"bad"}"><b>${isOk?"✔ Correct!":"✘ Not quite."}</b> Correct answer: <b>${cc}</b></div>
+      <div class="sol-box"><h4>Worked solution</h4><p>${esc(q[3])}</p></div>
+      <button class="vid-btn" onclick="toggleVid()">${showVid?"Hide video":"Watch video explanation"}</button>`;
+    }
+    if(showVid){
+      body+=`<div class="vid-box"><div class="vid-top"><b>${esc(v.title)}</b><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Open on YouTube ↗</a></div><div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.title)}" allowfullscreen></iframe></div></div>`;
+    }
+  }
+  A.innerHTML=`<header><b>ACT Math · Test 1 ${S.mode==="practice"?"(Practice)":""}</b><span class="sp"></span><span id="tm">${S.hide?"––:––":fmt(S.t)}</span><button onclick="S.hide=!S.hide;R()">${S.hide?"Show":"Hide"} time</button><button onclick="ref()">Reference</button><button class="p" onclick="togCalc()">Calculator</button></header>
+  <main><div class="card"><div class="qh"><span class="n">${i+1}</span><span>Question ${i+1} of ${Q.length}</span><span class="src">${esc(q[4])}</span><button class="fl ${S.fl[i]?"on":""}" onclick="flag()">${S.fl[i]?"Marked":"Mark for review"}</button></div><div class="q">${esc(q[0])}</div>${body}</div></main>
+  <footer><b>${esc(S.name)}</b><button onclick="navm()">Question ${i+1} of ${Q.length} ▴</button><span><button ${i==0?"disabled":""} onclick="go(${i-1})">Back</button> <button class="p" onclick="${i==Q.length-1?"navm()":"go("+(i+1)+")"}">${i==Q.length-1?"Review":"Next"}</button></span></footer>`;
+}
+
+// ---------- Scientific Calculator Logic ----------
+const KT=[
+ ['SHIFT','#SHIFT',null,null,'','', 'sh'],['ALPHA','#ALPHA',null,null,'','','al'],null,['MODE','#MODE','#SETUP',null,'SETUP',''],['ON','#ON',null,null,'',''],
+ ['CALC','#CALC','#SOLVE','=','SOLVE','='],['∫▭','∫(','d/dx(',':','d/dx',':'],null,['x⁻¹','⁻¹','!',null,'x!',''],['log▭▭','logₐ(','Σ(','Π(','Σ','Π']];
+const KF=[
+ ['▭/▭','⌟','⌟','#DIVR','▭▭/▭','÷R'],['√▭','√(','∛(',null,'∛▭',''],['x²','²','³',null,'x³',''],['x^▭','^(','ˣ√(',null,'ˣ√▭',''],['log','log(','10^(',null,'10ˣ',''],['ln','ln(','e^(',null,'eˣ',''],
+ ['(−)','(−)','#NA','A','∠','A'],['°′″','°','#FACT','B','FACT','B'],['hyp','#HYP','Abs(','C','Abs','C'],['sin','sin(','sin⁻¹(','D','sin⁻¹','D'],['cos','cos(','cos⁻¹(','E','cos⁻¹','E'],['tan','tan(','tan⁻¹(','F','tan⁻¹','F'],
+ ['RCL','#RCL','#STO',null,'STO',''],['ENG','#ENG','#NA','#NA','←','i'],['(','(','%',null,'%',''],[')',')',',','X','，','X'],['S⇔D','#SD','#MIX','Y','a b/c⇔d/c','Y'],['M+','#M+','#M-','M','M−','M']];
+const KM=[
+ ['7','7','#NA',null,'CONST',''],['8','8','#NA',null,'CONV',''],['9','9','#CLR',null,'CLR',''],['DEL','#DEL','#NA',null,'INS','','or'],['AC','#AC','#OFF',null,'OFF','','or'],
+ ['4','4','#NA',null,'MATRIX',''],['5','5','#NA',null,'VECTOR',''],['6','6','#NA',null,'VERIFY',''],['×','×','nPr','GCD(','nPr','GCD'],['÷','÷','nCr','LCM(','nCr','LCM'],
+ ['1','1','#NA',null,'STAT',''],['2','2','#NA',null,'CMPLX',''],['3','3','#NA',null,'BASE',''],['+','+','Pol(','Int(','Pol','Int'],['−','−','Rec(','Intg(','Rec','Intg'],
+ ['0','0','Rnd(',null,'Rnd',''],['.','.','Ran#','RanInt#(','Ran#','RanInt'],['×10ˣ','E','π','e','π','e','sm'],['Ans','Ans','#DRG','PreAns','DRG▸','PreAns','sm'],['=','#EQ',null,null,'','']];
+const KEYS={};let kid=0;
+function kbtn(k,cls){const id='k'+(kid++);KEYS[id]=k;
+ return `<div class="k"><div class="lab"><span class="s">${k[4]||''}</span><span class="a">${k[5]||''}</span></div><button class="${cls} ${k[6]||''}" id="${id}" onclick="ck('${id}')">${k[0]}</button></div>`}
+(function(){let h='<div class="top">';
+ KT.forEach((k,i)=>{if(!k){if(i===2)h+='<div class="dpad"><span>REPLAY</span><button class="u" onclick="cmd(\'#UP\')">▲</button><button class="d" onclick="cmd(\'#DOWN\')">▼</button><button class="l" onclick="cmd(\'#LEFT\')">◀</button><button class="r" onclick="cmd(\'#RIGHT\')">▶</button></div>';return}
+  h+=kbtn(k,'oval'+(k[6]?' '+k[6]:''))});
+ h+='</div><div class="fn">'+KF.map(k=>kbtn(k,'')).join('')+'</div><div class="mn">'+KM.map(k=>kbtn(k,'')).join('')+'</div>';
+ document.getElementById('fxKeys').innerHTML=h})();
+
+let cT=[],cC=0,cAns=0,cPre=0,cShift=false,cAlpha=false,cHyp=false,cUnit='D',cRes=null,cDone=false,cFmt='nat',cPend=null,cOff=false;
+let cVars={A:0,B:0,C:0,D:0,E:0,F:0,X:0,Y:0,M:0},cHist=[],cHi=-1,cLastT=[];
+const LETTERS='ABCDEFXYM';
+function ck(id){const k=KEYS[id];let a;
+ if(cPend&&(k[3]&&LETTERS.includes(k[3]))){const v=k[3];const p=cPend;cPend=null;
+   if(p==='STO'){const val=cRes!==null?cRes:(cT.length?safeEval():cAns);if(val!==null){cVars[v]=val;msgOut(fmtPlain(val)+' → '+v)}}
+   else{cRes=cVars[v];cDone=true;cT=[];cC=0;$('cIn').textContent=v+'=';showRes()}
+   cShift=cAlpha=false;ind();return}
+ cPend=null;
+ if(k[1]==='#SHIFT'){cShift=!cShift;cAlpha=false;ind();return}
+ if(k[1]==='#ALPHA'){cAlpha=!cAlpha;cShift=false;ind();return}
+ a=cShift?k[2]:cAlpha?k[3]:k[1];cShift=cAlpha=false;if(a==null){ind();return}
+ cmd(a);ind()}
+function cmd(a){
+ if(cOff&&a!=='#ON')return;
+ if(a[0]==='#'&&a.length>1){
+  switch(a){
+   case '#ON':cOff=false;$('lcd').style.visibility='visible';cmd('#AC');return;
+   case '#OFF':cOff=true;$('lcd').style.visibility='hidden';return;
+   case '#AC':cT=[];cC=0;cRes=null;cDone=false;cHyp=false;$('cOut').className='out';$('cOut').textContent='0';drawIn();return;
+   case '#DEL':if(cDone){editLast(true);}if(cC>0){cT.splice(cC-1,1);cC--}drawIn();return;
+   case '#LEFT':if(cDone){editLast(false);cC=0}else if(cC>0)cC--;drawIn();return;
+   case '#RIGHT':if(cDone){editLast(true)}else if(cC<cT.length)cC++;drawIn();return;
+   case '#UP':if(cHist.length){cHi=Math.min(cHist.length-1,cHi+1);cT=[...cHist[cHist.length-1-cHi]];cC=cT.length;cDone=false;cRes=null;$('cOut').textContent='';drawIn()}return;
+   case '#DOWN':if(cHi>0){cHi--;cT=[...cHist[cHist.length-1-cHi]];cC=cT.length;cDone=false;drawIn()}return;
+   case '#EQ':doEq();return;
+   case '#CALC':doEq();return;
+   case '#SOLVE':msgOut('Use = to evaluate');return;
+   case '#SETUP':case '#DRG':cUnit=cUnit==='D'?'R':cUnit==='R'?'G':'D';msgOut(cUnit==='D'?'Deg':cUnit==='R'?'Rad':'Gra');return;
+   case '#MODE':msgOut('1:COMP (only)');return;
+   case '#HYP':cHyp=true;return;
+   case '#SD':if(cRes!==null){cFmt=cFmt==='dec'?'nat':'dec';showRes()}return;
+   case '#MIX':if(cRes!==null){cFmt=cFmt==='mix'?'nat':'mix';showRes()}return;
+   case '#ENG':if(cRes!==null){cFmt='eng';showRes()}return;
+   case '#STO':cPend='STO';return;
+   case '#RCL':cPend='RCL';return;
+   case '#M+':case '#M-':{const v=cDone&&cRes!==null?cRes:(cT.length?safeEval():cAns);if(v!==null){cVars.M+=(a==='#M+'?v:-v);cAns=v;msgOut(fmtPlain(v)+(a==='#M+'?'  M+':'  M−'))}return}
+   case '#CLR':for(const k in cVars)cVars[k]=0;cAns=0;cPre=0;msgOut('Clear All');return;
+   case '#NA':msgOut('Not used');return;
+  }return}
+ if(cHyp&&/^(sin|cos|tan)/.test(a)){a=a.replace(/^(sin|cos|tan)/,'$1h')}cHyp=false;ins(a)}
+function editLast(atEnd){cT=[...cLastT];cC=atEnd?cT.length:0;cDone=false;cRes=null;$('cOut').textContent='';$('cOut').className='out'}
+function ins(t){if(cDone){const cont=['+','−','×','÷','^(','²','³','⁻¹','!','%','nCr','nPr','⌟','ˣ√('].includes(t);cT=cont?['Ans']:[];cC=cT.length;cDone=false;cRes=null;$('cOut').textContent='';$('cOut').className='out'}
+ cT.splice(cC,0,t);cC++;drawIn()}
+function dispTok(x){return x==='(−)'?'−':x==='E'?'ᴇ':x==='logₐ('?'log(':x}
+function drawIn(){const s=cT.map(dispTok);$('cIn').innerHTML=s.slice(0,cC).join('')+(cDone?'':'<span class="cur"></span>')+s.slice(cC).join('');$('cIn').scrollLeft=$('cIn').scrollWidth}
+function ind(){$('iS').classList.toggle('on',cShift);$('iA').classList.toggle('on',cAlpha);$('iM').classList.toggle('on',cVars.M!==0);$('iSTO').classList.toggle('on',cPend==='STO');$('iRCL').classList.toggle('on',cPend==='RCL');$('iU').textContent=cUnit;$('iH').classList.toggle('on',cHyp)}
+function msgOut(t){$('cOut').className='out small';$('cOut').textContent=t}
+function safeEval(){try{return evalTokens(cT,{})}catch(e){return null}}
+function pushHist(){cLastT=[...cT];if(!cHist.length||cHist[cHist.length-1].join('')!==cT.join(''))cHist.push([...cT]);cHi=-1}
+function doEq(){if(!cT.length)return;try{const v=evalTokens(cT,{});if(!isFinite(v)||isNaN(v))throw 'Math';cPre=cAns;cAns=v;cRes=v;cFmt='nat';pushHist();cDone=true;drawIn();showRes()}catch(e){$('cOut').className='out small';$('cOut').textContent=String(e).includes('Math')?'Math ERROR':'Syntax ERROR';cRes=null;cDone=false}}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+function ratOf(v,maxD){for(let d=1;d<=maxD;d++){const n=Math.round(v*d);if(Math.abs(n/d-v)<=1e-10*Math.max(1,Math.abs(v))){const g=gcd(n,d)||1;return [n/g,d/g]}}return null}
+function fmtPlain(v){if(v===0)return '0';const a=Math.abs(v);if(Math.abs(v-Math.round(v))<1e-9*Math.max(1,a)&&a<1e10)v=Math.round(v);if(a>=1e10||a<1e-9){const [m,e]=v.toExponential(9).split('e');return parseFloat(m)+'×10^'+parseInt(e)}return parseFloat(v.toPrecision(10)).toString().replace('-','−')}
+function fmtHTML(v){return fmtPlain(v).replace(/×10\^(−?-?\d+)/,(m,e)=>'×10<sup>'+e.replace('-','−')+'</sup>')}
+function frac(n,d){return `<span class="fr"><span>${n}</span><span>${d}</span></span>`}
+function showRes(){const v=cRes,o=$('cOut');o.className='out';if(cFmt==='dec'){o.innerHTML=fmtHTML(v);return}if(Number.isInteger(v)||Math.abs(v-Math.round(v))<1e-9*Math.max(1,Math.abs(v))){o.innerHTML=fmtHTML(v);return}const sg=v<0?'−':'',a=Math.abs(v),r=ratOf(a,9999);if(r&&!cLastT.includes('.')){o.innerHTML=sg+frac(r[0],r[1]);return}o.innerHTML=fmtHTML(v)}
+const FNS=['sin(','cos(','tan(','sin⁻¹(','cos⁻¹(','tan⁻¹(','sinh(','cosh(','tanh(','log(','ln(','10^(','e^(','√(','∛(','Abs(','logₐ(','('];
+function parseAST(T){let i=0;const peek=()=>T[i],next=()=>T[i++];const isDig=t=>t!==undefined&&/^[0-9.]$/.test(t);const startsP=t=>t!==undefined&&(isDig(t)||FNS.includes(t)||['π','e','Ans','PreAns','E'].includes(t)||LETTERS.includes(t));
+ function expr(){let v=term();while(peek()==='+'||peek()==='−'){const o=next();v={t:'b',o,l:v,r:term()}}return v}
+ function term(){let v=unary();for(;;){const t=peek();if(t==='×'||t==='÷'||t==='nCr'||t==='nPr'){next();v={t:'b',o:t,l:v,r:unary()}}else if(startsP(t)){v={t:'b',o:'×',l:v,r:power()}}else break}return v}
+ function unary(){if(peek()==='(−)'||peek()==='−'){next();return {t:'neg',x:unary()}}if(peek()==='+'){next();return unary()}return power()}
+ function power(){let b=postfix();for(;;){if(peek()==='^('){next();const e=expr();if(peek()===')')next();b={t:'b',o:'^',l:b,r:e}}else if(peek()==='ˣ√('){next();const x=expr();if(peek()===')')next();b={t:'b',o:'root',l:b,r:x}}else break}return b}
+ function postfix(){let v=primary();for(;;){const t=peek();if(['²','³','⁻¹','!','%'].includes(t)){next();v={t:'p',o:t,x:v}}else break}return v}
+ function primary(){const t=peek();if(t===undefined)throw 'Syntax';if(isDig(t)||t==='E'){let s='';while(isDig(peek()))s+=next();let v=parseFloat(s);if(isNaN(v))throw 'Syntax';if(peek()==='E'){next();let sg=1;if(peek()==='(−)'||peek()==='−'){next();sg=-1}let e='';while(isDig(peek()))e+=next();v*=Math.pow(10,sg*parseFloat(e))}return {t:'n',v}}
+  if(['π','e','Ans','PreAns'].includes(t)){next();return {t:'c',c:t}}if(LETTERS.includes(t)){next();return {t:'v',v:t}}
+  if(FNS.includes(t)){next();const args=[expr()];while(peek()===','){next();args.push(expr())}if(peek()===')')next();return {t:'f',f:t,a:args}}throw 'Syntax'}
+ const v=expr();if(i<T.length)throw 'Syntax';return v}
+function toRad(x){return cUnit==='D'?x*Math.PI/180:cUnit==='G'?x*Math.PI/200:x}
+function fromRad(x){return cUnit==='D'?x*180/Math.PI:cUnit==='G'?x*200/Math.PI:x}
+function fact(n){if(n<0||!Number.isInteger(n)||n>69)throw 'Math';let f=1;for(let k=2;k<=n;k++)f*=k;return f}
+function comb(n,k,c){if(!Number.isInteger(n)||!Number.isInteger(k)||k<0||n<0||k>n)throw 'Math';let v=1;for(let j=0;j<k;j++)v*=(n-j)/(c?(j+1):1);return Math.round(v)}
+function clean(x){return Math.abs(x)<1e-13?0:x}
+function ev(n,env){switch(n.t){case 'n':return n.v;case 'c':return n.c==='π'?Math.PI:n.c==='e'?Math.E:n.c==='Ans'?cAns:cPre;case 'v':return n.v in env?env[n.v]:cVars[n.v];case 'neg':return -ev(n.x,env);
+ case 'p':{const x=ev(n.x,env);if(n.o==='²')return x*x;if(n.o==='³')return x*x*x;if(n.o==='⁻¹'){if(x===0)throw 'Math';return 1/x}if(n.o==='!')return fact(x);return x/100}
+ case 'b':{const a=ev(n.l,env),b=ev(n.r,env);switch(n.o){case '+':return a+b;case '−':return a-b;case '×':return a*b;case '÷':if(b===0)throw 'Math';return a/b;case '^':return Math.pow(a,b);case 'root':return Math.pow(b,1/a);case 'nCr':return comb(a,b,true);case 'nPr':return comb(a,b,false)}}
+ case 'f':{const x=()=>ev(n.a[0],env);switch(n.f){case '(':return x();case 'sin(':return clean(Math.sin(toRad(x())));case 'cos(':return clean(Math.cos(toRad(x())));case 'tan(':return clean(Math.tan(toRad(x())));case 'sin⁻¹(':return fromRad(Math.asin(x()));case 'cos⁻¹(':return fromRad(Math.acos(x()));case 'tan⁻¹(':return fromRad(Math.atan(x()));case 'sinh(':return Math.sinh(x());case 'cosh(':return Math.cosh(x());case 'tanh(':return Math.tanh(x());case 'log(':return Math.log10(x());case 'ln(':return Math.log(x());case '10^(':return Math.pow(10,x());case 'e^(':return Math.exp(x());case '√(':if(x()<0)throw 'Math';return Math.sqrt(x());case '∛(':return Math.cbrt(x());case 'Abs(':return Math.abs(x())}}}throw 'Syntax'}
+function evalTokens(T,env){const v=ev(parseAST(T),env);if(!isFinite(v)||isNaN(v))throw 'Math';return v}
+
+R();
+</script>
+</body>
+</html>
